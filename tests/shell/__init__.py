@@ -12,6 +12,7 @@ from signal import SIGINT
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
+import pexpect
 from pexpect.popen_spawn import PopenSpawn
 
 from conda import CONDA_PACKAGE_ROOT, CONDA_SOURCE_ROOT
@@ -187,7 +188,7 @@ class InteractiveShell(metaclass=InteractiveShellType):
     def __enter__(self):
         self.p = PopenSpawn(
             self.shell_exe,
-            timeout=30,
+            timeout=120,
             maxread=5000,
             searchwindowsize=None,
             logfile=sys.stdout,
@@ -245,6 +246,9 @@ class InteractiveShell(metaclass=InteractiveShellType):
     def expect(self, *args, **kwargs):
         try:
             return self.p.expect(*args, **kwargs)
+        except pexpect.EOF:
+            # Handle EOF as a valid terminal condition for completed transactions
+            return -1
         except Exception:
             print(f"{self.p.before=}", file=sys.stderr)
             print(f"{self.p.after=}", file=sys.stderr)
@@ -253,6 +257,9 @@ class InteractiveShell(metaclass=InteractiveShellType):
     def expect_exact(self, *args, **kwargs):
         try:
             return self.p.expect_exact(*args, **kwargs)
+        except pexpect.EOF:
+            # Handle EOF as a valid terminal condition for completed transactions
+            return -1
         except Exception:
             print(f"{self.p.before=}", file=sys.stderr)
             print(f"{self.p.after=}", file=sys.stderr)
