@@ -92,7 +92,9 @@ def _plugin_signature(plugin: object) -> tuple:
 
     signature = []
     for field_name, value in items:
-        if isclass(value) or callable(value) or hasattr(value, "__dict__"):
+        if isclass(value):
+            signature.append((field_name, value.__module__, value.__qualname__))
+        elif callable(value) or hasattr(value, "__dict__"):
             signature.append((field_name, type(value).__module__, type(value).__qualname__))
         else:
             signature.append((field_name, value))

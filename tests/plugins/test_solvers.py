@@ -49,6 +49,15 @@ class VerboseSolverPlugin:
         )
 
 
+class ConflictingSolverPlugin:
+    @plugins.hookimpl
+    def conda_solvers(self):
+        yield plugins.CondaSolver(
+            name="classic",
+            backend=VerboseSolver,
+        )
+
+
 def test_get_solver_backend(plugin_manager, solver_classic):
     plugin = SolverPlugin()
     plugin_manager.register(plugin)
@@ -138,7 +147,7 @@ def test_get_two_solvers(plugin_manager):
 
 def test_get_conflicting_solvers(plugin_manager):
     plugin_manager.register(SolverPlugin())
-    plugin_manager.register(VerboseSolverPlugin())
+    plugin_manager.register(ConflictingSolverPlugin())
 
     with pytest.raises(
         PluginError, match=re.escape("Conflicting `solvers` plugins found")
