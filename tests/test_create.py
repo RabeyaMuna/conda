@@ -2456,7 +2456,10 @@ def test_conda_downgrade(
     # elevate verbosity so we can inspect subprocess' stdout/stderr
     monkeypatch.setenv("CONDA_VERBOSE", "2")
 
-    with tmp_env("python=3.11", "conda") as prefix:  # rev 0
+    # Keep the foreign conda within this maintenance branch's compatibility
+    # window.  Testing against the latest available conda can otherwise pull a
+    # future release whose transaction-history format this checkout predates.
+    with tmp_env("python=3.11", "conda<25.6") as prefix:  # rev 0
         conda_exe = str(prefix / BIN_DIRECTORY / ("conda.exe" if on_win else "conda"))
         assert (py_prec := package_is_installed(prefix, "python"))
         assert (conda_prec := package_is_installed(prefix, "conda"))

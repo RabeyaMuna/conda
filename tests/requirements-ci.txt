@@ -1,13 +1,13 @@
 anaconda-client >=1.13,<1.13.1
-# Keep the installed conda metadata and solver plugin compatible with this
-# source branch.  Otherwise a fresh CI environment can combine this 25.5
-# checkout with 26.x entry points and APIs from the latest packages.
-conda >=25.5,<25.6
-conda-libmamba-solver >=25.4,<25.5
+conda >=25.5,<25.6  # keep installed entry points compatible with this branch
+conda-content-trust >=0.2,<0.3  # 0.3 duplicates the post-solve hook
+conda-libmamba-solver >=25.4,<25.5  # keep solver API compatible with conda 25.5
 coverage
+cpython  # prevent defaults-first solves from selecting GraalPy
 flask >=2.2  # jlap pytest fixture
 git
 importlib_resources >= 5.10  # only necessary for Python < 3.12
+menuinst >=2,<2.5  # 2.5 changed the generated Windows shortcut layout
 pexpect
 pip <26
 pytest <9
