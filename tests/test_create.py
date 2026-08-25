@@ -2256,6 +2256,9 @@ def test_disallowed_packages(
 def test_dont_remove_conda_1(
     monkeypatch: MonkeyPatch, tmp_env: TmpEnvFixture, conda_cli: CondaCLIFixture
 ):
+    if context.solver == "classic" and "conda-forge" in context.channels:
+        pytest.skip("Classic solver is too slow with conda-forge.")
+
     with tmp_env() as prefix:
         monkeypatch.setenv("CONDA_ROOT_PREFIX", prefix)
         reset_context()
@@ -2284,6 +2287,9 @@ def test_dont_remove_conda_1(
 def test_dont_remove_conda_2(
     conda_cli: CondaCLIFixture, tmp_env: TmpEnvFixture, monkeypatch: MonkeyPatch
 ):
+    if context.solver == "classic" and "conda-forge" in context.channels:
+        pytest.skip("Classic solver is too slow with conda-forge.")
+
     # regression test for #6904
     with tmp_env() as prefix:
         monkeypatch.setenv("CONDA_ROOT_PREFIX", prefix)
