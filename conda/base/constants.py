@@ -16,6 +16,7 @@ from os.path import join
 from typing import TYPE_CHECKING
 
 from ..common.compat import on_win
+from ..common.constants import OK_MARK
 
 if TYPE_CHECKING:
     from typing import Final
