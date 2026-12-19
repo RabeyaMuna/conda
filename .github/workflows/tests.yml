@@ -47,7 +47,7 @@ jobs:
 
   # windows test suite
   windows:
-    runs-on: windows-2022  # windows-latest is now windows-2025
+    runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
@@ -108,6 +108,8 @@ jobs:
         --file tests\requirements-ci.txt
         --file tests\requirements-s3.txt
         --file tests\requirements-truststore.txt
+        "conda-package-handling<2.6"
+        "setuptools<84"
         python=${{ matrix.python-version }}
 
     - name: Conda Info
@@ -140,9 +142,6 @@ jobs:
     - name: Run Tests
         # Windows is sensitive to long paths, using `--basetemp=${{ runner.temp }} to
         # keep the test directories shorter
-      env:
-        # envs created inside the tests would otherwise resolve to Python 3.14 (newer than this commit)
-        CONDA_PINNED_PACKAGES: python<3.14
       run: >
         python -m pytest
         --cov=conda
@@ -231,6 +230,8 @@ jobs:
         --file tests/requirements-ci.txt
         --file tests/requirements-s3.txt
         --file tests/requirements-truststore.txt
+        "conda-package-handling<2.6"
+        "setuptools<84"
         python=${{ matrix.python-version }}
 
     - name: Conda Info
@@ -249,9 +250,6 @@ jobs:
       run: sudo apt update && sudo apt install ash csh fish tcsh xonsh zsh
 
     - name: Run Tests
-      env:
-        # envs created inside the tests would otherwise resolve to Python 3.14 (newer than this commit)
-        CONDA_PINNED_PACKAGES: python<3.14
       run: >
         python -m pytest
         --cov=conda
@@ -328,4 +326,3 @@ jobs:
         --txt-report=.mypy_cache/report.txt
         --html-report=.mypy_cache/report.html
         || true
-  
