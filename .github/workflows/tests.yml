@@ -18,7 +18,7 @@ env:
 jobs:
   # detect whether any code changes are included in this PR
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       # necessary to detect changes
       # https://github.com/dorny/paths-filter#supported-workflows
@@ -47,7 +47,7 @@ jobs:
 
   # windows test suite
   windows:
-    runs-on: windows-latest
+    runs-on: windows-2022  # windows-latest is now windows-2025
     strategy:
       fail-fast: false
       matrix:
@@ -140,6 +140,9 @@ jobs:
     - name: Run Tests
         # Windows is sensitive to long paths, using `--basetemp=${{ runner.temp }} to
         # keep the test directories shorter
+      env:
+        # envs created inside the tests would otherwise resolve to Python 3.14 (newer than this commit)
+        CONDA_PINNED_PACKAGES: python<3.14
       run: >
         python -m pytest
         --cov=conda
@@ -161,7 +164,7 @@ jobs:
       matrix:
         # test all lower versions (w/ defaults) and upper version (w/ defaults and conda-forge)
         runs-on:
-        - ubuntu-latest    # linux-64
+        - ubuntu-24.04    # linux-64 (ubuntu-latest is now 26.04, which has no `ash` package)
         - ubuntu-24.04-arm    # linux-aarch64
         python-version: ['3.10', '3.11', '3.12', '3.13']
         default-channel: [defaults, conda-forge]
@@ -246,6 +249,9 @@ jobs:
       run: sudo apt update && sudo apt install ash csh fish tcsh xonsh zsh
 
     - name: Run Tests
+      env:
+        # envs created inside the tests would otherwise resolve to Python 3.14 (newer than this commit)
+        CONDA_PINNED_PACKAGES: python<3.14
       run: >
         python -m pytest
         --cov=conda
@@ -322,3 +328,4 @@ jobs:
         --txt-report=.mypy_cache/report.txt
         --html-report=.mypy_cache/report.html
         || true
+  
