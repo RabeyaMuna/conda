@@ -108,8 +108,6 @@ jobs:
         --file tests\requirements-ci.txt
         --file tests\requirements-s3.txt
         --file tests\requirements-truststore.txt
-        "conda-package-handling<2.6"
-        "setuptools<84"
         python=${{ matrix.python-version }}
 
     - name: Conda Info
@@ -163,7 +161,7 @@ jobs:
       matrix:
         # test all lower versions (w/ defaults) and upper version (w/ defaults and conda-forge)
         runs-on:
-        - ubuntu-24.04    # linux-64 (ubuntu-latest is now 26.04, which has no `ash` package)
+        - ubuntu-24.04    # linux-64
         - ubuntu-24.04-arm    # linux-aarch64
         python-version: ['3.10', '3.11', '3.12', '3.13']
         default-channel: [defaults, conda-forge]
@@ -230,8 +228,6 @@ jobs:
         --file tests/requirements-ci.txt
         --file tests/requirements-s3.txt
         --file tests/requirements-truststore.txt
-        "conda-package-handling<2.6"
-        "setuptools<84"
         python=${{ matrix.python-version }}
 
     - name: Conda Info
